@@ -7,7 +7,7 @@ using System.Reflection;
 
 namespace LMSP.Patches
 {
-    internal class RemovalPatch : ModulePatch
+    internal class PlateSlotPatch : ModulePatch
     {
         protected override MethodBase GetTargetMethod()
         {

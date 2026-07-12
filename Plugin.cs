@@ -15,7 +15,7 @@ namespace LMSP
             LogSource = Logger;
             LogSource.LogInfo("LMSP loaded!");
 
-            new RemovalPatch().Enable();
+            new PlateSlotPatch().Enable();
         }
     }
 }
