@@ -17,7 +17,8 @@ namespace LMSP
 
             // uncomment line(s) below to enable desired example patch, then press F6 to build the project
             // if this solution is properly placed in a YourSPTInstall/Development folder, the compiled plugin will automatically be copied into YourSPTInstall/BepInEx/plugins
-            new ArmorSlotPatch().Enable();
+            new InsertionPatch().Enable();
+            new RemovalPatch().Enable();
         }
     }
 }

@@ -6,7 +6,7 @@ using System.Reflection;
 
 namespace LMSP.Patches
 {
-    internal class ArmorSlotPatch : ModulePatch // all patches must inherit ModulePatch
+    internal class InsertionPatch : ModulePatch // all patches must inherit ModulePatch
     {
         protected override MethodBase GetTargetMethod()
         {
@@ -15,11 +15,11 @@ namespace LMSP.Patches
 
 
         [PatchPrefix]
-        static bool Prefix(ref bool __result, ref InventoryError error)
+        static bool Prefix(GClass3125 __instance, ref bool __result, ref InventoryError error)
         {
+            __result = true; // return true early to skip in raid blocks for inserting plates (why is this seperate to removing plates? idk thanks bsg)
             error = null;
-            __result = true;
-            return false; // returning true allows the original code to run, returning false skips the original code
+            return false;
         }
 
     }
