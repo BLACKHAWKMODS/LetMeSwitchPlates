@@ -11,13 +11,13 @@ namespace LMSP.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(GClass3373), nameof(GClass3373.IsItemEquipped));
+            return AccessTools.Method(typeof(InventoryExtension), nameof(InventoryExtension.IsItemEquipped));
         }
 
         [PatchPrefix]
         static bool Prefix(InventoryController inventoryController, Item item, ref bool __result)
         {
-            if (item is CompoundItem compoundItem && compoundItem.AllSlots.Any(s => s is GClass3125))
+            if (item is CompoundItem compoundItem && compoundItem.AllSlots.Any(s => s is ArmorSlot))
             {
                 __result = false; // return false so that the armor slot acts as if its unequipped (like in stash)
                 return false;

@@ -5,7 +5,7 @@ using LMSP.Patches;
 namespace LMSP
 {
 
-    [BepInPlugin("nessu1n.LMSP", "LMSP", "1.0.0")]
+    [BepInPlugin("nessu1n.LMSP", "LMSP", "1.0.1")]
     public class Plugin : BaseUnityPlugin
     {
         public static ManualLogSource LogSource;
