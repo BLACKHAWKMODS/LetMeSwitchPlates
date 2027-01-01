@@ -1,21 +1,19 @@
-﻿using BepInEx;
-using BepInEx.Logging;
+using BepInEx;
+using BepInEx.Unity.IL2CPP;
 using LMSP.Patches;
+using SPTushonka.Reflection.Patching;
 
-namespace LMSP
+namespace LMSP;
+
+[BepInPlugin("nessu1n.LMSP", "LMSP", "1.0.2")]
+[BepInDependency("com.sptushonka.core", "~5.0.0")]
+public sealed class Plugin : BasePlugin
 {
-
-    [BepInPlugin("nessu1n.LMSP", "LMSP", "1.0.1")]
-    public class Plugin : BaseUnityPlugin
+    public override void Load()
     {
-        public static ManualLogSource LogSource;
+        Log.LogInfo("LMSP 1.0.2 loaded for SPT 5.0.x.");
 
-        private void Awake()
-        {
-            LogSource = Logger;
-            LogSource.LogInfo("LMSP loaded!");
-
-            new PlateSlotPatch().Enable();
-        }
+        new PlateSlotPatch().Enable();
+        ModulePatch.Summarise("LMSP");
     }
 }

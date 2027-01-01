@@ -1,28 +1,28 @@
-using EFT;
-using EFT.InventoryLogic;
-using HarmonyLib;
-using SPT.Reflection.Patching;
 using System.Linq;
 using System.Reflection;
+using EFT.InventoryLogic;
+using HarmonyLib;
+using SPTushonka.Reflection.Patching;
 
-namespace LMSP.Patches
+namespace LMSP.Patches;
+
+internal sealed class PlateSlotPatch : ModulePatch
 {
-    internal class PlateSlotPatch : ModulePatch
+    protected override MethodBase GetTargetMethod()
     {
-        protected override MethodBase GetTargetMethod()
+        return AccessTools.Method(typeof(InventoryExtension), nameof(InventoryExtension.IsItemEquipped));
+    }
+
+    [PatchPrefix]
+    private static bool Prefix(Item item, ref bool __result)
+    {
+        if (item is CompoundItem compoundItem && compoundItem.AllSlots.Any(slot => slot is ArmorSlot))
         {
-            return AccessTools.Method(typeof(InventoryExtension), nameof(InventoryExtension.IsItemEquipped));
+            // Treat armor containing plate slots as unequipped so the plates can be changed in place.
+            __result = false;
+            return false;
         }
 
-        [PatchPrefix]
-        static bool Prefix(InventoryController inventoryController, Item item, ref bool __result)
-        {
-            if (item is CompoundItem compoundItem && compoundItem.AllSlots.Any(s => s is ArmorSlot))
-            {
-                __result = false; // return false so that the armor slot acts as if its unequipped (like in stash)
-                return false;
-            }
-            return true; // continue original logic for anything that is not an armor slot
-        }
+        return true;
     }
 }
